@@ -1,0 +1,509 @@
+{
+  "claude-code": {
+    "project": {
+      "name": "Saunier Duval SectorClima 2026",
+      "description": "Plataforma digital B2B/B2C de calderas premium con cotización, WhatsApp CRM y análisis",
+      "version": "1.0.0",
+      "stage": "development",
+      "repository": "https://github.com/your-org/saunierduval-sectorclima",
+      "documentation": "https://github.com/your-org/saunierduval-sectorclima/wiki"
+    },
+
+    "stack": {
+      "frontend": {
+        "framework": "Next.js 15",
+        "version": "15.0.0",
+        "language": "TypeScript 5.3",
+        "styling": "Tailwind CSS 3.3",
+        "runtime": "React 19",
+        "uiComponents": "Headless UI + Lucide Icons",
+        "animations": "Framer Motion",
+        "stateManagement": "Zustand",
+        "forms": "React Hook Form + Zod"
+      },
+
+      "backend": {
+        "runtime": "Node.js 18+",
+        "language": "TypeScript",
+        "framework": "Next.js API Routes",
+        "database": "PostgreSQL 15",
+        "orm": "Prisma 5.7",
+        "authentication": "NextAuth.js + JWT",
+        "validation": "Zod",
+        "errorTracking": "Sentry"
+      },
+
+      "automation": {
+        "platform": "n8n (Cloud)",
+        "webhooks": "REST + HTTP triggers",
+        "workflows": [
+          "quotation-received",
+          "appointment-confirmed",
+          "follow-up-email"
+        ]
+      },
+
+      "apis": [
+        {
+          "name": "Google Calendar API v3",
+          "purpose": "Disponibilidad de citas",
+          "auth": "OAuth 2.0",
+          "rateLimits": "1M req/day"
+        },
+        {
+          "name": "WhatsApp Cloud API",
+          "purpose": "Mensajería interactiva",
+          "auth": "Bearer Token",
+          "rateLimits": "80 req/sec"
+        },
+        {
+          "name": "YouTube Data API v3",
+          "purpose": "Publicación de videos",
+          "auth": "API Key + OAuth",
+          "rateLimits": "10K units/day"
+        },
+        {
+          "name": "Google Analytics 4",
+          "purpose": "Tracking de eventos",
+          "auth": "Measurement ID",
+          "rateLimits": "2M hits/month"
+        },
+        {
+          "name": "Meta Pixel",
+          "purpose": "Conversion tracking",
+          "auth": "Pixel ID",
+          "rateLimits": "unlimited"
+        },
+        {
+          "name": "Airtable API",
+          "purpose": "CRM sync",
+          "auth": "API Key",
+          "rateLimits": "30 req/sec"
+        },
+        {
+          "name": "Resend API",
+          "purpose": "Email service",
+          "auth": "API Key",
+          "rateLimits": "10 req/sec"
+        }
+      ],
+
+      "deployment": {
+        "hosting": "Vercel",
+        "database": "Vercel PostgreSQL",
+        "cache": "Vercel KV (Redis)",
+        "sourceControl": "GitHub",
+        "cicd": "GitHub Actions",
+        "monitoring": "Sentry + Vercel Analytics"
+      },
+
+      "testing": {
+        "framework": "Jest",
+        "components": "React Testing Library",
+        "e2e": "Playwright (optional)",
+        "coverage": "100% for critical paths"
+      },
+
+      "devTools": {
+        "packageManager": "npm 9+",
+        "linter": "ESLint 8",
+        "formatter": "Prettier 3",
+        "git": "Git 2.40+",
+        "containerization": "Docker"
+      }
+    },
+
+    "agents": {
+      "a-frontend": {
+        "name": "Agent A: Frontend & UX",
+        "responsibility": "Landing page, quotation system, UI components",
+        "duration": "2 weeks",
+        "dependencies": [],
+        "deliverables": [
+          "Landing page (hero, benefits, testimonials, FAQ)",
+          "Quotation calculator (5-step form)",
+          "Reusable components (buttons, cards, modals)",
+          "Responsive design (mobile first)",
+          "Lighthouse score 90+"
+        ],
+        "documentations": ["AGENT-A-FRONTEND-UX.md"]
+      },
+
+      "b-backend": {
+        "name": "Agent B: Backend & Automation",
+        "responsibility": "API, database, Google Calendar sync, n8n webhooks",
+        "duration": "3 weeks",
+        "dependencies": [],
+        "deliverables": [
+          "PostgreSQL schema + Prisma migrations",
+          "JWT authentication + middleware",
+          "Quotations CRUD API",
+          "Appointments API",
+          "Google Calendar availability sync",
+          "n8n webhook receivers",
+          "PDF generation + Email service"
+        ],
+        "documentations": ["AGENT-B-BACKEND-AUTOMATION.md"]
+      },
+
+      "c-crm": {
+        "name": "Agent C: CRM & WhatsApp",
+        "responsibility": "WhatsApp integration, chatbot, CRM sync, gestor dashboard",
+        "duration": "3-4 weeks",
+        "dependencies": ["Agent B"],
+        "deliverables": [
+          "WhatsApp Business API integration",
+          "Message templates (5 main)",
+          "Chatbot intents + routing",
+          "Airtable CRM sync (bidirectional)",
+          "Lead scoring algorithm",
+          "Gestor dashboard",
+          "Conversation history + analytics"
+        ],
+        "documentations": ["AGENT-C-CRM-WHATSAPP.md"]
+      },
+
+      "d-growth": {
+        "name": "Agent D: Growth & SEO",
+        "responsibility": "YouTube, Schema markup, Google Analytics, Meta Ads",
+        "duration": "4-6 weeks",
+        "dependencies": ["Agent A", "Agent B"],
+        "deliverables": [
+          "Technical SEO (metadata, Core Web Vitals)",
+          "Schema markup (Product, LocalBusiness, FAQ)",
+          "Google Analytics 4 setup",
+          "Meta Pixel + Conversion API",
+          "YouTube channel (10+ videos + shorts)",
+          "Meta Ads campaigns with A/B testing",
+          "Analytics dashboard with KPIs"
+        ],
+        "documentations": ["AGENT-D-GROWTH-SEO.md"]
+      }
+    },
+
+    "environment": {
+      "development": {
+        "database": "PostgreSQL (local or Docker)",
+        "baseUrl": "http://localhost:3000",
+        "apiUrl": "http://localhost:3000/api",
+        "debug": true,
+        "logging": "verbose"
+      },
+
+      "staging": {
+        "database": "Vercel PostgreSQL (staging)",
+        "baseUrl": "https://staging-saunierduval.vercel.app",
+        "apiUrl": "https://staging-saunierduval.vercel.app/api",
+        "debug": true,
+        "logging": "standard"
+      },
+
+      "production": {
+        "database": "Vercel PostgreSQL (production)",
+        "baseUrl": "https://saunierduval.sectorclima.es",
+        "apiUrl": "https://saunierduval.sectorclima.es/api",
+        "debug": false,
+        "logging": "errors only",
+        "monitoring": "enabled",
+        "backups": "daily"
+      }
+    },
+
+    "secrets": {
+      "location": ".env.local (development) / Vercel Secrets (production)",
+      "rotation": "90 days",
+      "backup": "Encrypted vault",
+      "required": [
+        "NEXT_PUBLIC_SITE_URL",
+        "DATABASE_URL",
+        "GOOGLE_CALENDAR_CLIENT_ID",
+        "GOOGLE_CALENDAR_CLIENT_SECRET",
+        "WHATSAPP_ACCESS_TOKEN",
+        "WHATSAPP_APP_SECRET",
+        "YOUTUBE_API_KEY",
+        "NEXT_PUBLIC_GA_ID",
+        "META_PIXEL_ID",
+        "AIRTABLE_API_KEY",
+        "RESEND_API_KEY",
+        "N8N_WEBHOOK_URL",
+        "NEXTAUTH_SECRET",
+        "JWT_SECRET"
+      ]
+    },
+
+    "performance": {
+      "targets": {
+        "lighthouse": "90+ (all pages)",
+        "coreWebVitals": "Green",
+        "ttl": "<2.5 seconds",
+        "tti": "<3.5 seconds",
+        "responseTime": "<200ms (p95)",
+        "dbQueryTime": "<100ms (p95)",
+        "uptime": "99.9%"
+      },
+
+      "optimizations": {
+        "imageOptimization": true,
+        "codeSplitting": true,
+        "caching": "aggressive",
+        "cdn": "Vercel edge",
+        "compression": "gzip + brotli"
+      }
+    },
+
+    "security": {
+      "cors": ["https://saunierduval.sectorclima.es"],
+      "rateLimit": {
+        "general": "100 req/hour",
+        "auth": "5 req/minute",
+        "api": "10 req/minute"
+      },
+      "https": "enforced",
+      "headers": [
+        "X-Content-Type-Options: nosniff",
+        "X-Frame-Options: SAMEORIGIN",
+        "X-XSS-Protection: 1; mode=block",
+        "Referrer-Policy: strict-origin-when-cross-origin"
+      ],
+      "csp": "enabled",
+      "csrf": "enabled",
+      "sqlInjection": "protected (Prisma)",
+      "xss": "protected (React escaping)",
+      "passwordHash": "bcrypt",
+      "encryption": "AES-256 (sensitive data)",
+      "audit": "enabled"
+    },
+
+    "monitoring": {
+      "errors": "Sentry",
+      "analytics": "Google Analytics 4 + Vercel",
+      "performance": "Vercel Analytics + Lighthouse CI",
+      "uptime": "StatusPage (Vercel)",
+      "logs": "Vercel logs + custom logging",
+      "alerts": [
+        "Error rate > 1%",
+        "Response time > 500ms",
+        "Database connection errors",
+        "API failures",
+        "Quota exceeded (any API)"
+      ]
+    },
+
+    "dataStructure": {
+      "products": {
+        "fields": [
+          "id (UUID)",
+          "name (string)",
+          "model (string)",
+          "sku (string - unique)",
+          "description (string)",
+          "power { min: number, max: number, unit: 'kW' }",
+          "efficiency { rating: 0-100, ceeFLabel: A+|A|B|etc }",
+          "pvp { basePrice: number, currency: EUR, year: 2026 }",
+          "badges: EnergyBadge[]",
+          "category: condensing|traditional|combi",
+          "technology: string",
+          "specs { noiseLevel, efficiency_hs, weight, dimensions }",
+          "availability: in-stock|pre-order|discontinued"
+        ]
+      },
+
+      "quotations": {
+        "fields": [
+          "id (UUID)",
+          "customerId (FK)",
+          "model (string)",
+          "power (number)",
+          "basePrice (decimal)",
+          "totalPrice (decimal)",
+          "addOns (JSON)",
+          "status: pending|confirmed|completed|cancelled",
+          "pdfUrl (string)",
+          "createdAt (timestamp)"
+        ]
+      },
+
+      "appointments": {
+        "fields": [
+          "id (UUID)",
+          "quotationId (FK)",
+          "customerId (FK)",
+          "gestorId (FK - opcional)",
+          "startTime (timestamp)",
+          "endTime (timestamp)",
+          "status: pending|confirmed|completed|cancelled",
+          "googleCalendarEventId (string)",
+          "notes (text)"
+        ]
+      },
+
+      "conversations": {
+        "fields": [
+          "id (UUID)",
+          "customerId (FK)",
+          "phoneNumber (string - unique)",
+          "status: active|closed|escalated",
+          "lastMessageAt (timestamp)",
+          "assignedGestorId (FK)",
+          "leadScore: 0-100"
+        ]
+      }
+    },
+
+    "pricing": {
+      "products": {
+        "thematik": {
+          "sku": "SD-THEMATIK-24-2026",
+          "priceBase": 2850,
+          "priceWithRenove": 2500,
+          "margin": 0.62
+        },
+        "themafast": {
+          "sku": "SD-THEMAFAST-MI31-2026",
+          "priceBase": 3450,
+          "priceWithRenove": 3100,
+          "margin": 0.61
+        },
+        "thelia": {
+          "sku": "SD-THELIA-25-2026",
+          "priceBase": 2550,
+          "priceWithRenove": 2200,
+          "margin": 0.61
+        }
+      },
+
+      "renewePlan": {
+        "discount": 350,
+        "validUntil": "2026-12-31",
+        "requirements": [
+          "Caldera > 10 años",
+          "Instalación certificada",
+          "Certificado energético"
+        ]
+      },
+
+      "services": {
+        "installation": {
+          "standard": 300,
+          "premium": 500
+        },
+        "iotSetup": 150,
+        "desmantelamiento": 150,
+        "mantenimiento": {
+          "yearly": 100,
+          "freeFirst": 1
+        }
+      }
+    },
+
+    "timeline": {
+      "sprint1": {
+        "duration": "Weeks 1-2",
+        "agents": ["A", "B"],
+        "milestones": [
+          "Landing page demo",
+          "Database schema ready",
+          "API basics",
+          "Google OAuth flow"
+        ]
+      },
+
+      "sprint2": {
+        "duration": "Weeks 2-4",
+        "agents": ["A", "B", "C"],
+        "milestones": [
+          "Quotation system complete",
+          "Appointments API",
+          "WhatsApp templates approved",
+          "Chatbot basic intents"
+        ]
+      },
+
+      "sprint3": {
+        "duration": "Weeks 4-6",
+        "agents": ["B", "C", "D"],
+        "milestones": [
+          "n8n workflows",
+          "CRM sync working",
+          "Schema markup implemented",
+          "GA4 tracking live"
+        ]
+      },
+
+      "sprint4": {
+        "duration": "Weeks 6-8",
+        "agents": ["All"],
+        "milestones": [
+          "Integration testing",
+          "YouTube content ready",
+          "Meta Ads campaigns",
+          "Production deployment"
+        ]
+      },
+
+      "launch": "Early May 2026"
+    },
+
+    "statusLine": {
+      "showAgentStatus": true,
+      "showDeploymentStatus": true,
+      "showTestStatus": true,
+      "updateInterval": "5 minutes"
+    },
+
+    "hooks": {
+      "beforePush": "npm run lint && npm run test",
+      "beforeDeploy": "npm run build && npm run test:e2e",
+      "onError": "notify-sentry",
+      "onMerge": "run-workflows"
+    },
+
+    "documentation": {
+      "readme": "README.md",
+      "architecture": "PROJECT-STRUCTURE.md",
+      "development": "DEVELOPMENT-GUIDE.md",
+      "api": "STACK-GLOBAL-CONFIG.md",
+      "services": "REQUIRED-SERVICES.md",
+      "pricing": "PRICING-MATRIX-2026.md",
+      "agents": [
+        "AGENT-A-FRONTEND-UX.md",
+        "AGENT-B-BACKEND-AUTOMATION.md",
+        "AGENT-C-CRM-WHATSAPP.md",
+        "AGENT-D-GROWTH-SEO.md"
+      ],
+      "mastePlan": "AGENTS-MASTER-PLAN.md",
+      "launch": "LAUNCH-AGENTS-NOW.md"
+    },
+
+    "team": {
+      "cto": "you@example.com",
+      "teamLead": "lead@example.com",
+      "developers": [
+        {
+          "name": "Agent A",
+          "role": "Frontend Developer",
+          "contact": "agent-a@example.com"
+        },
+        {
+          "name": "Agent B",
+          "role": "Backend Developer",
+          "contact": "agent-b@example.com"
+        },
+        {
+          "name": "Agent C",
+          "role": "Full-stack / CRM",
+          "contact": "agent-c@example.com"
+        },
+        {
+          "name": "Agent D",
+          "role": "Growth / SEO",
+          "contact": "agent-d@example.com"
+        }
+      ]
+    },
+
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-05",
+    "nextReview": "2026-05-05"
+  }
+}
