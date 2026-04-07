@@ -8,13 +8,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#3b82f6',
-        secondary: '#06b6d4',
+        primary: '#5636d1',
+        accent: '#e2498a',
+        secondary: '#32373c',
         success: '#10b981',
         warning: '#f59e0b',
         error: '#ef4444',
         'dark-bg': '#111827',
         'dark-card': '#1f2937',
+        'light-gray': '#f8f8f8',
+        'gray-accent': '#f1f1f1',
       },
       fontFamily: {
         sans: [
